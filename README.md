@@ -1,3 +1,68 @@
+<img src="./player.svg" width="100%" alt="Isira Dilum • Software Engineering undergraduate • Full-stack web, Android and IoT • Open to internships">
+
+[**LinkedIn**](https://www.linkedin.com/in/dev-isira-dilum/) · [**QuickCV source code**](https://github.com/IsiraDilum/QuickCV_web) · [**Protecto on LinkedIn**](https://lnkd.in/p/gD7amNWK) · [All repositories](https://github.com/IsiraDilum?tab=repositories)
+
+I’m Isira, a **Software Engineering undergraduate at the University of Sri Jayewardenepura** in Sri Lanka. I’m looking for a **full-stack web or Android development internship**. I like working across different parts of an application, from the code running on a smart helmet to the Android screen that shows its sensor data.
+
+## Experience
+
+**Web Development Trainee · Proxima Technologies (Pvt) Ltd**  
+May – November 2025 · Six months of NAITA industrial training
+
+I worked with the development team to build and maintain web app features. I adapted page layouts for different screen sizes, tracked down bugs and tested the fixes.
+
+## Selected projects
+
+**[QuickCV](https://github.com/IsiraDilum/QuickCV_web) · Resume builder · Individual project**  
+I built an editor where users can switch templates, preview changes as they type, get AI writing suggestions and export a resume as a PDF or JPG.  
+`React` `Tailwind CSS` `Node.js` `Express` `MongoDB`
+
+**[Protecto](https://lnkd.in/p/gD7amNWK) · Smart helmet · Team project**  
+I wrote embedded code and Android components to send helmet data to a phone over Bluetooth. I also worked on location sharing, emergency text messages and calls.  
+`Kotlin` `Jetpack Compose` `ESP32` `Arduino Uno` `Google Maps API`
+
+**University Procurement Management System · Team project**  
+I worked on purchase requests and bidding, packaged the application with Docker and deployed it to AWS EC2. I also helped test the APIs, user interface and performance.  
+`Spring Boot` `React` `PostgreSQL` `Docker` `AWS EC2`
+
+<details>
+<summary><b>More projects · BloodLink and FinanCify</b></summary>
+
+- **BloodLink** — I worked on responsive pages for finding blood donors and posting blood requests with React, TypeScript, Express and MongoDB.
+- **FinanCify** — I built an Android finance tracker with Kotlin and Jetpack Compose. It stores records locally using Room.
+
+</details>
+
+## Technical skills
+
+<img src="https://skillicons.dev/icons?i=java,kotlin,js,ts,python,react,nodejs,spring,postgres,mongodb,docker,aws,git&amp;perline=13" width="560" alt="Java, Kotlin, JavaScript, TypeScript, Python, React, Node.js, Spring, PostgreSQL, MongoDB, Docker, AWS and Git">
+
+| Area | Technologies |
+| --- | --- |
+| Languages | Java, Kotlin, JavaScript, TypeScript, Python, SQL |
+| Web & APIs | React, HTML, CSS, Tailwind CSS, shadcn/ui, Node.js, Express, Spring Boot, REST |
+| Android & IoT | Jetpack Compose, Room, Bluetooth, ESP32, Arduino Uno, Google Maps API |
+| Databases & deployment | PostgreSQL, MongoDB, Firebase, Docker, AWS EC2 |
+| Testing & tools | Postman, Selenium, JMeter, Git, GitHub, Figma |
+
+## Education
+
+**BICT (Honours), Software Engineering** · University of Sri Jayewardenepura · Expected 2028  
+**Diploma in Software Engineering** · NAITA, Automobile Engineering Training Institute · 2025
+
+[**Connect with me on LinkedIn**](https://www.linkedin.com/in/dev-isira-dilum/)
+
+<details>
+<summary>GitHub activity</summary>
+
+[![GitHub activity](./activity.svg)](https://github.com/IsiraDilum?tab=repositories)
+
+</details>
+
+## Browser games
+
+I used JavaScript and HTML Canvas to handle movement, collisions and scoring. Try the keyboard or touch controls, or [explore the source code](https://github.com/IsiraDilum/IsiraDilum).
+
 <table>
   <tr>
     <td width="50%" align="center">
@@ -11,69 +76,7 @@
   </tr>
 </table>
 
-<p align="center">
-  <a href="https://isiradilum.github.io/IsiraDilum/lobby.html"><b>🏆 Community leaderboard</b></a> ·
-  <a href="https://isiradilum.github.io/IsiraDilum/lobby.html#ask">Ask Isira</a> ·
-  <a href="https://www.linkedin.com/in/dev-isira-dilum/">LinkedIn</a>
-</p>
-
-<img width="100%" src="./player.svg" alt="Isira Dilum • Web, Android and IoT • Software Engineering undergraduate at the University of Sri Jayewardenepura • Open to internships">
-
-## Hi, I’m Isira 👋
-
-I build web and Android apps in Sri Lanka. For **Protecto**, I worked on both ends of a Bluetooth connection, from the code inside a smart helmet to the Android app that receives its data.
-
-I’m studying Software Engineering at the **University of Sri Jayewardenepura**. I spent six months at **Proxima Technologies** building responsive interfaces, fixing bugs and testing features. I’m looking for a software development internship.
-
-## Skill inventory
-
-**Languages**　Java · Kotlin · Python · JavaScript · TypeScript · SQL
-
-<img src="https://skillicons.dev/icons?i=java,kotlin,python,js,ts&amp;theme=dark" height="36" alt="Languages tools">
-
-**Web**　React · HTML · CSS · Tailwind CSS · shadcn/ui
-
-<img src="https://skillicons.dev/icons?i=react,html,css,tailwind&amp;theme=dark" height="36" alt="Web tools">
-
-**APIs**　Node.js · Express · Spring Boot · REST
-
-<img src="https://skillicons.dev/icons?i=nodejs,express,spring&amp;theme=dark" height="36" alt="APIs tools">
-
-**Data**　PostgreSQL · MongoDB · Firebase · Room
-
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,firebase&amp;theme=dark" height="36" alt="Data tools">
-
-**Mobile & IoT**　Android · Jetpack Compose · Arduino Uno · ESP32 · Bluetooth · Google Maps API
-
-<img src="https://skillicons.dev/icons?i=androidstudio,arduino&amp;theme=dark" height="36" alt="Mobile & IoT tools">
-
-**Delivery**　Git · GitHub · Docker · AWS EC2 · Figma
-
-<img src="https://skillicons.dev/icons?i=git,github,docker,aws,figma&amp;theme=dark" height="36" alt="Delivery tools">
-
-**Testing**　Postman · Selenium · JMeter
-
-<img src="https://skillicons.dev/icons?i=postman,selenium&amp;theme=dark" height="36" alt="Testing tools">
-
-## Selected projects
-
-| Project | What I built |
-| --- | --- |
-| [**Protecto**](https://github.com/IsiraDilum/Protecto) | Connected helmet sensors to an Android app with my team. I worked on location sharing, emergency calls and SMS. <br> `Kotlin` `Compose` `ESP32` |
-| [**QuickCV**](https://github.com/IsiraDilum/QuickCV_web) | Built a resume editor with live previews, templates, AI writing suggestions and PDF/JPG export. <br> `React` `Node.js` `MongoDB` |
-| [**BloodLink**](https://github.com/IsiraDilum/Bloodlink_blood_donation_helper) | Designed responsive pages for finding donors and posting blood requests. <br> `TypeScript` `React` `Express` |
-| [**FinanCify**](https://github.com/IsiraDilum/FINANCIFY) | Built an Android finance tracker that keeps records on the device. <br> `Jetpack Compose` `Room` |
-| **UPMS** | Worked on procurement and bidding workflows, deployed the team’s app to EC2 and helped test its APIs, UI and performance. <br> `Spring Boot` `PostgreSQL` `Docker` |
-
-## GitHub activity
-
-[![GitHub activity and repositories](./activity.svg)](https://github.com/IsiraDilum?tab=repositories)
-
-[View my public repositories](https://github.com/IsiraDilum?tab=repositories) · [Live profile counts](https://isiradilum.github.io/IsiraDilum/lobby.html#summary)
-
-## Let’s connect
-
-Have an Android or web project in mind? [Message me on LinkedIn](https://www.linkedin.com/in/dev-isira-dilum/) or [explore my profile guide](https://isiradilum.github.io/IsiraDilum/lobby.html#ask).
+[Community leaderboard](https://isiradilum.github.io/IsiraDilum/lobby.html) · [Profile Q&A](https://isiradilum.github.io/IsiraDilum/lobby.html#ask)
 
 <img width="100%" src="./night.svg" alt="Thanks for visiting • Colombo after dark">
 
