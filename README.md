@@ -59,3 +59,11 @@ I worked on requests, bidding and evaluation with my university team. I also con
 ---
 
 **One more ride?** [Play Colombo Rush](https://isiradilum.github.io/IsiraDilum/) · Tap or press Space to jump. Clear 12 barriers to finish.
+
+---
+
+## ✈️ Sky Strike · Neon Air Combat
+
+[![Sky Strike • Launch the five-stage space shooter](./SkyStrike.gif)](https://isiradilum.github.io/IsiraDilum/skystrike.html)
+
+**[▶ Play Sky Strike](https://isiradilum.github.io/IsiraDilum/skystrike.html)** · Fly through four waves and defeat the flagship. Move with WASD or the arrow keys, hold Space to fire and press Shift for a missile. On mobile, drag to fly and fire automatically.
