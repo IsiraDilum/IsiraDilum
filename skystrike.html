@@ -59,6 +59,7 @@ function tone(...notes){if(!sound)return;notes.forEach((f,i)=>{let o=ctx.createO
 audio.onclick=()=>{try{ctx??=new AudioContext();ctx.resume();sound=!sound;audio.textContent=sound?'SOUND ON':'SOUND OFF';tone(540,810)}catch{audio.textContent='NO AUDIO'}}
 function burst(X,Y,f,n=18){for(let j=0;j<n;j++){let a=rand()*6.28,v=30+rand()*116;fx.push({x:X,y:Y,u:cos(a)*v,v:sin(a)*v,l:.3+rand()*.65,f:j%4?f:white})}}
 function set(m){
+ if(m!=='pause')globalThis.resultLink?.('Sky',(m==='won'||m==='lost')?score:0)
  mode=m;age=0;start.textContent=({run:'PAUSE',pause:'RESUME',lost:'RETRY',won:'PLAY AGAIN'})[m];rocket.disabled=m!=='run'
  if(m!=='run'){pointer=null;keys.clear()}
  if(m==='lost'||m==='won'){best=Math.max(score,best);record.textContent='BEST '+best;try{localStorage.setItem('sky.v1',best)}catch{};if(m==='won')tone(392,523,659,784,1046,1318);else tone(250,150,80)}
@@ -180,4 +181,4 @@ function render(){
 let prev=0
 function animate(t){let dt=Math.min(.05,(t-prev)/1000);prev=t;for(let i=0;i<4;i++)tick(dt/4);render();requestAnimationFrame(animate)}
 requestAnimationFrame(animate)
-</script></html>
+</script><script src="./arcade.js"></script></html>

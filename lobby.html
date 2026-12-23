@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isira Dilum • Arcade</title>
+<style>
+*{box-sizing:border-box}body{background:#060c1b;color:#edf4ff;font:16px/1.6 system-ui;margin:0}main{width:min(94%,980px);margin:32px auto}a,h2,b{color:#67ffdb}h2{font:bold 22px monospace}img{display:block;width:100%;border-radius:14px}article,form,section{background:#0e1930;padding:18px;border:1px solid #273957;border-radius:15px}section,form{margin-top:18px}nav,div{display:flex;gap:12px;flex-wrap:wrap}article{flex:1 1 205px}nav{margin:20px 0}a{font-weight:bold}button,input,nav a{font:600 15px system-ui;background:#152949;border:1px solid #33557d;border-radius:9px;color:#dcfaff;padding:10px;cursor:pointer}input{flex:1;min-width:0}button:hover,a:hover{color:#ffdf8e}p{color:#bed0ec}small{color:#9aacce}ol{padding-left:24px}li{overflow-wrap:anywhere}li b{float:right}#answer{white-space:pre-line}article h3{margin-top:0}strong{color:#e0a9ff}</style>
+<main><img src="player.svg" alt="Isira Dilum • Software Engineering undergraduate">
+<nav><a href="index.html">01 / Colombo Rush</a><a href="skystrike.html">02 / Sky Strike</a><a href="snake.html">03 / Grid Snake</a><a href="https://github.com/IsiraDilum">GitHub ↗</a></nav>
+<h2>Community leaderboard</h2><p>Finish a round and choose Share to submit a public GitHub issue. Scores are self-reported. The board shows each player's best entry among the latest 100 matching open issues.</p>
+<div id="boards"></div><small id="notice" role="status">Loading scores…</small>
+<form id="ask"><h2>Ask Isira</h2><p>Quick answers from my profile. This keyword-based guide runs on your device.</p>
+<div id="quick"></div><p id="answer" aria-live="polite"></p><div><input aria-label="Profile question" placeholder="What have you built?" maxlength="160"><button>Ask</button></div>
+<p><a href="https://www.linkedin.com/in/dev-isira-dilum/">Connect on LinkedIn ↗</a></p></form>
+<section><h2>Public GitHub activity</h2><p id="summary"></p><a href="https://github.com/IsiraDilum?tab=repositories">Browse repositories ↗</a></section>
+<img src="night.svg" alt="Colombo at night"></main>
+<script>
+const $=s=>document.querySelector(s)
+let faq=[
+['Internships',/intern|available|hire|job|work with|role/i,'I’m looking for a software development internship. I’m especially interested in web and Android development.'],
+['Skills',/skill|stack|language|framework|tech|tool/i,'I use React and Tailwind for the web, Node.js and Spring Boot for APIs, and Kotlin with Jetpack Compose for Android. I’ve deployed Docker containers on AWS EC2.'],
+['Projects',/project|build|built|made|create|helmet|protecto|quickcv|blood|financify|upms/i,'Protecto connects a smart helmet to an Android app over Bluetooth. I also built QuickCV and FinanCify, worked on university procurement software and developed donor discovery and blood request pages for BloodLink.'],
+['Education',/study|education|degree|university|student/i,'I study Information and Communication Technology at the University of Sri Jayewardenepura, specializing in Software Engineering. I also hold a NAITA Diploma in Software Engineering.'],
+['Experience',/experience|training|proxima/i,'I completed six months of web development training at Proxima Technologies, working on responsive interfaces, debugging and testing.'],
+['Contact',/contact|reach|linkedin|email/i,'Please use the LinkedIn link below to get in touch.']]
+for(let [title,,answer] of faq){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>$('#answer').textContent=answer;$('#quick').append(b)}
+$('#ask').onsubmit=e=>{e.preventDefault();$('#answer').textContent=faq.find(a=>a[1].test($('input').value))?.[2]||'Try the topic buttons or contact me on LinkedIn.'}
+async function api(path){let res=await fetch('https://api.github.com/'+path);if(!res.ok)throw Error();return res.json()}
+api('users/IsiraDilum').then(u=>$('#summary').textContent=u.public_repos+' public repositories   •   '+u.followers+' followers').catch(()=>$('#summary').textContent='View my public activity on GitHub.')
+async function scores(){
+ let data=[]
+ try{data=(await api('search/issues?q=repo%3AIsiraDilum%2FIsiraDilum+is%3Aissue+is%3Aopen+in%3Atitle+Arcade&sort=created&order=desc&per_page=100')).items;$('#notice').textContent='GitHub search may take a few minutes to show new scores.'}
+ catch{$('#notice').textContent='Scores could not load. Try again later.';return}
+ for(let [name,id,max] of [['Colombo Rush','Rush',12],['Sky Strike','Sky',6000],['Grid Snake','Snake',350]]){
+ let table=new Map(),article=document.createElement('article'),list=document.createElement('ol')
+ for(let i of data){
+ let m=i.title.match(/^\[Arcade\] (Rush|Sky|Snake) ([1-9]\d{0,3})$/)
+ if(!m||m[1]!==id||+m[2]>max)continue
+ let user=i.user.login;table.set(user,Math.max(table.get(user)||0,+m[2]))}
+ let title=document.createElement('h3');title.textContent=name;article.append(title,list)
+ for(let [user,value] of [...table].sort((a,b)=>b[1]-a[1]).slice(0,5)){
+ let li=document.createElement('li'),b=document.createElement('b');b.textContent=value;li.append(b,user);list.append(li)}
+ if(!table.size)article.append('No entries yet.')
+ $('#boards').append(article)
+ }}
+scores()
+</script></html>

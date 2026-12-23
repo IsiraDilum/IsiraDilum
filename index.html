@@ -147,6 +147,7 @@ function victory(t){
  }
 }
 function state(m){
+ if(m!=='pause')globalThis.resultLink?.('Rush',(m==='won'||m==='lost')?points:0)
  mode=m;age=0
  pauseBtn.hidden=m!=='run'
  btn.textContent=({run:'JUMP',pause:'RESUME',lost:'RETRY',won:'RIDE AGAIN'})[m]
@@ -183,4 +184,4 @@ function loop(t){
  draw(t*.12,mode==='demo');requestAnimationFrame(loop)
 }
 requestAnimationFrame(loop)
-</script></html>
+</script><script src="./arcade.js"></script></html>

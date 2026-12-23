@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grid Snake • Isira Dilum</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#152b43,#060b1a 75%);color:#ecfcff;margin:0;font:15px/1.5 system-ui;min-height:100vh}main{width:min(94%,920px,125vh);margin:3vh auto}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:900 clamp(21px,4vw,34px) monospace;letter-spacing:-1px;margin:6px 0}b,a,button{color:#69ffce}canvas{width:100%;display:block;touch-action:none;margin:12px 0;border:1px solid #315366;border-radius:9px;cursor:pointer}button,output{font:bold 14px monospace}button{cursor:pointer;border:1px solid #315366;background:#10233c;border-radius:7px;padding:13px 17px;touch-action:manipulation}#go{background:#6fffd3;color:#061429}p{color:#adc3d9}#pad{display:flex;gap:6px}#pad button{font-size:21px;padding:9px 15px}
+</style><main>
+<header><h1><b>03 /</b> GRID SNAKE</h1><output aria-live="polite"></output></header>
+<canvas width="840" height="448" aria-label="Snake game. Swipe or use arrow keys to steer."></canvas>
+<nav><button id="go">PLAY</button><div id="pad"><button aria-label="Left">←</button><button aria-label="Up">↑</button><button aria-label="Down">↓</button><button aria-label="Right">→</button></div></nav>
+<p>Swipe or use WASD / arrow keys. Press Space to start or pause. Eat 25 bright cells to win. Gold cells score triple. Avoid your tail and the edges.</p>
+</main><script>
+const board=document.querySelector('canvas'),ctx=board.getContext('2d'),go=document.querySelector('#go'),out=document.querySelector('output')
+const dirs=[[-1,0],[0,-1],[0,1],[1,0]],mint='#60ffcc',sun='#ffe275',navy='#071125'
+let snake,food,dir,queue,eaten,score,state='ready',best=0,delay=0,last=0,drag=null
+try{best=+localStorage.getItem('grid.v1')||0}catch{}
+function free(){
+ let choices=[]
+ for(let i=0;i<480;i++)if(!snake.includes(i))choices.push(i)
+ return choices[Math.floor(Math.random()*choices.length)]
+}
+function reset(){snake=[247,246,245,244,243];food=254;dir=3;queue=[];eaten=score=delay=0}
+function update(){
+ out.textContent=eaten+'/25  •  SCORE '+score+'  •  BEST '+best
+ go.textContent={ready:'PLAY',running:'PAUSE',pause:'RESUME',lost:'RETRY',won:'REPLAY'}[state]
+}
+function toggle(){if(state==='running')state='pause';else{if(state!=='pause'){reset();globalThis.resultLink?.('Snake',0)}state='running'}update()}
+function steer(i){if(state==='ready')toggle();let d=queue.at(-1)??dir;if(state==='running'&&queue.length<2&&i!==d&&i+d!==3)queue.push(i)}
+function finish(m){state=m;best=Math.max(best,score);try{localStorage.setItem('grid.v1',best)}catch{}globalThis.resultLink?.('Snake',score);update()}
+function step(){
+ dir=queue.shift()??dir
+ let X=snake[0]%30+dirs[dir][0],Y=Math.floor(snake[0]/30)+dirs[dir][1],id=X+30*Y
+ if(X<0||Y<0||X>=30||Y>=16||snake.slice(0,-1).includes(id)){finish('lost');return}
+ snake.unshift(id)
+ if(id===food){eaten++;score+=eaten%5===0?30:10;if(eaten===25){finish('won');return}food=free();update()}else snake.pop()
+}
+function tile(i,f,p=3){
+ let x=i%30*28,y=Math.floor(i/30)*28;ctx.fillStyle=f;ctx.beginPath();ctx.roundRect(x+p,y+p,28-p*2,28-p*2,4);ctx.fill()
+}
+function render(t){
+ ctx.fillStyle=navy;ctx.fillRect(0,0,840,448)
+ for(let i=0;i<480;i++)tile(i,['#102039','#132a42','#102039','#154050','#145455'][(i*37+Math.floor(i*i/17))%5])
+ if(state!=='won'){ctx.shadowBlur=16;ctx.shadowColor=sun;tile(food,(eaten+1)%5?mint:sun,4+2*Math.sin(t/130));ctx.shadowBlur=0;tile(food,navy,10)}
+ snake.forEach((s,i)=>tile(s,i?'hsl('+(268-i*2)+' 91% '+Math.max(41,71-i)+'%)':'#f6dfff',1))
+ let X=snake[0]%30*28+14,Y=Math.floor(snake[0]/30)*28+14,[u,v]=dirs[dir]
+ ctx.fillStyle=navy;for(let n of [-5,5])ctx.fillRect(X+u*6+v*n-2,Y+v*6+u*n-2,4,4)
+ if(state!=='running'){
+ ctx.fillStyle='#060b20ed';ctx.fillRect(144,133,552,171)
+ ctx.textAlign='center';ctx.fillStyle=mint;ctx.font='bold 49px monospace';ctx.fillText({ready:'GRID SNAKE',lost:'GAME OVER',pause:'PAUSED',won:'GRID CLEARED!'}[state],420,210)
+ ctx.fillStyle='#f5fbff';ctx.font='bold 23px monospace';ctx.fillText(state==='ready'?'TAP TO PLAY':state==='pause'?'TAP TO RESUME':'SCORE '+score+'  /  TAP TO RETRY',420,260)
+ if(state==='won')for(let j=0;j<95;j++){ctx.fillStyle=[sun,mint,'#aa70ff'][j%3];ctx.fillRect(j*127%840,(j*89+t*.14)%448,5,9)}
+ }}
+function loop(t){if(state==='running'){delay+=Math.min(t-last,90);let speed=190-eaten*3.4;if(delay>=speed){delay-=speed;step()}}last=t;render(t);requestAnimationFrame(loop)}
+go.onclick=toggle
+document.querySelectorAll('#pad button').forEach((b,i)=>b.onclick=()=>steer(i))
+onkeydown=e=>{let i=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight','KeyA','KeyW','KeyS','KeyD'].indexOf(e.code)
+ if(i>=0||['Space','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)i>=0?steer(i%4):toggle()}}
+onblur=()=>{if(state==='running')toggle()}
+board.onpointerdown=e=>{if(state!=='running')toggle();drag=[e.clientX,e.clientY];board.setPointerCapture(e.pointerId)}
+board.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.max(Math.abs(x),Math.abs(y))>13){steer(Math.abs(x)>Math.abs(y)?x>0?3:0:y>0?2:1);drag=[e.clientX,e.clientY]}}
+board.onlostpointercapture=board.onpointerup=()=>drag=null
+reset();update();requestAnimationFrame(loop)
+</script><script src="./arcade.js"></script></html>

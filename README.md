@@ -12,56 +12,71 @@
 </table>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/dev-isira-dilum/">LinkedIn</a> &nbsp; · &nbsp;
-  <a href="https://github.com/IsiraDilum?tab=repositories">Repositories</a>
+  <a href="https://isiradilum.github.io/IsiraDilum/lobby.html"><b>🏆 Community leaderboard</b></a> ·
+  <a href="https://isiradilum.github.io/IsiraDilum/lobby.html#ask">Ask Isira</a> ·
+  <a href="https://www.linkedin.com/in/dev-isira-dilum/">LinkedIn</a>
 </p>
+
+<img width="100%" src="./player.svg" alt="Isira Dilum • Web, Android and IoT • Software Engineering undergraduate at the University of Sri Jayewardenepura • Open to internships">
 
 ## Hi, I’m Isira 👋
 
-I build web apps and Android apps in Sri Lanka. A project that brought those interests together involved getting a helmet to talk to a phone over Bluetooth. For **Protecto**, I worked on both sides of that connection, from the embedded code to the Android app.
+I build web and Android apps in Sri Lanka. For **Protecto**, I worked on both ends of a Bluetooth connection, from the code inside a smart helmet to the Android app that receives its data.
 
-I study Software Engineering at the **University of Sri Jayewardenepura** and completed six months of web development training at **Proxima Technologies**. I’m open to software development internships.
+I’m studying Software Engineering at the **University of Sri Jayewardenepura**. I spent six months at **Proxima Technologies** building responsive interfaces, fixing bugs and testing features. I’m looking for a software development internship.
 
-## 🎮 Skill inventory
+## Skill inventory
 
-| Area | Technologies |
-| :--- | :--- |
-| 🟨 Languages | Java · Kotlin · Python · JavaScript · TypeScript · SQL |
-| 🟦 Frontend | React · HTML · CSS · Tailwind CSS · shadcn/ui |
-| 🟩 Backend | Node.js · Express · Spring Boot · REST APIs |
-| 🟪 Data | PostgreSQL · MongoDB · Firebase · Room |
-| 🟧 Android & IoT | Jetpack Compose · Arduino Uno · ESP32 · Bluetooth · Google Maps API |
-| 🔧 Tools & cloud | Git · GitHub · Docker · AWS EC2 · Figma |
-| 🧪 Testing | Postman · Selenium · JMeter |
+**Languages**　Java · Kotlin · Python · JavaScript · TypeScript · SQL
 
-## 🏁 Project select
+<img src="https://skillicons.dev/icons?i=java,kotlin,python,js,ts&amp;theme=dark" height="36" alt="Languages tools">
 
-### [Protecto](https://github.com/IsiraDilum/Protecto) · Smart helmet
+**Web**　React · HTML · CSS · Tailwind CSS · shadcn/ui
 
-I helped connect helmet hardware to an Android app over Bluetooth and worked on location sharing, emergency texts and calls.
+<img src="https://skillicons.dev/icons?i=react,html,css,tailwind&amp;theme=dark" height="36" alt="Web tools">
 
-`Kotlin` `Jetpack Compose` `ESP32` `Arduino`
+**APIs**　Node.js · Express · Spring Boot · REST
 
-### [QuickCV](https://github.com/IsiraDilum/QuickCV_web) · Resume builder
+<img src="https://skillicons.dev/icons?i=nodejs,express,spring&amp;theme=dark" height="36" alt="APIs tools">
 
-I built a live editor where people can switch templates, get AI writing suggestions and export their resume as a PDF or JPG.
+**Data**　PostgreSQL · MongoDB · Firebase · Room
 
-`React` `Tailwind CSS` `Node.js` `MongoDB`
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,firebase&amp;theme=dark" height="36" alt="Data tools">
 
-### [BloodLink](https://github.com/IsiraDilum/Bloodlink_blood_donation_helper) · Blood donation
+**Mobile & IoT**　Android · Jetpack Compose · Arduino Uno · ESP32 · Bluetooth · Google Maps API
 
-I’m building a responsive web app to help people find donors and post blood requests.
+<img src="https://skillicons.dev/icons?i=androidstudio,arduino&amp;theme=dark" height="36" alt="Mobile & IoT tools">
 
-`TypeScript` `React` `Express` `MongoDB`
+**Delivery**　Git · GitHub · Docker · AWS EC2 · Figma
 
-### [FinanCify](https://github.com/IsiraDilum/FINANCIFY) · Personal finance
+<img src="https://skillicons.dev/icons?i=git,github,docker,aws,figma&amp;theme=dark" height="36" alt="Delivery tools">
 
-I built an Android expense tracker that stores records locally on the device.
+**Testing**　Postman · Selenium · JMeter
 
-`Kotlin` `Jetpack Compose` `Room`
+<img src="https://skillicons.dev/icons?i=postman,selenium&amp;theme=dark" height="36" alt="Testing tools">
 
-### UPMS · University procurement
+## Selected projects
 
-I worked on requests, bidding and evaluation with my university team. I also containerized the app, deployed it to AWS EC2 and helped test its APIs, interface and performance.
+| Project | What I built |
+| --- | --- |
+| [**Protecto**](https://github.com/IsiraDilum/Protecto) | Connected helmet sensors to an Android app with my team. I worked on location sharing, emergency calls and SMS. <br> `Kotlin` `Compose` `ESP32` |
+| [**QuickCV**](https://github.com/IsiraDilum/QuickCV_web) | Built a resume editor with live previews, templates, AI writing suggestions and PDF/JPG export. <br> `React` `Node.js` `MongoDB` |
+| [**BloodLink**](https://github.com/IsiraDilum/Bloodlink_blood_donation_helper) | Designed responsive pages for finding donors and posting blood requests. <br> `TypeScript` `React` `Express` |
+| [**FinanCify**](https://github.com/IsiraDilum/FINANCIFY) | Built an Android finance tracker that keeps records on the device. <br> `Jetpack Compose` `Room` |
+| **UPMS** | Worked on procurement and bidding workflows, deployed the team’s app to EC2 and helped test its APIs, UI and performance. <br> `Spring Boot` `PostgreSQL` `Docker` |
 
-`Spring Boot` `PostgreSQL` `Docker` `AWS EC2`
+## GitHub activity
+
+[![GitHub activity and repositories](./activity.svg)](https://github.com/IsiraDilum?tab=repositories)
+
+[View my public repositories](https://github.com/IsiraDilum?tab=repositories) · [Live profile counts](https://isiradilum.github.io/IsiraDilum/lobby.html#summary)
+
+## Let’s connect
+
+Have an Android or web project in mind? [Message me on LinkedIn](https://www.linkedin.com/in/dev-isira-dilum/) or [explore my profile guide](https://isiradilum.github.io/IsiraDilum/lobby.html#ask).
+
+<img width="100%" src="./night.svg" alt="Thanks for visiting • Colombo after dark">
+
+[![Play Grid Snake on a neon contribution grid](./grid.svg)](https://isiradilum.github.io/IsiraDilum/snake.html)
+
+<p align="center"><a href="https://isiradilum.github.io/IsiraDilum/snake.html"><b>▶ Play Grid Snake</b></a> · Swipe or use arrow keys · Collect 25 cells to win</p>
