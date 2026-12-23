@@ -1,7 +1,17 @@
-[![Isira Dilum • Full-stack, Android and IoT • Play Colombo Rush](./ColomboRush.gif)](https://isiradilum.github.io/IsiraDilum/)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://isiradilum.github.io/IsiraDilum/"><img src="./ColomboRush.gif" width="100%" alt="Play Colombo Rush"></a><br>
+      <a href="https://isiradilum.github.io/IsiraDilum/"><b>▶ Play Colombo Rush</b></a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://isiradilum.github.io/IsiraDilum/skystrike.html"><img src="./SkyStrike.gif" width="100%" alt="Play Sky Strike"></a><br>
+      <a href="https://isiradilum.github.io/IsiraDilum/skystrike.html"><b>▶ Play Sky Strike</b></a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <a href="https://isiradilum.github.io/IsiraDilum/"><b>▶ Play Colombo Rush</b></a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/dev-isira-dilum/">LinkedIn</a> &nbsp; · &nbsp;
   <a href="https://github.com/IsiraDilum?tab=repositories">Repositories</a>
 </p>
@@ -55,15 +65,3 @@ I built an Android expense tracker that stores records locally on the device.
 I worked on requests, bidding and evaluation with my university team. I also containerized the app, deployed it to AWS EC2 and helped test its APIs, interface and performance.
 
 `Spring Boot` `PostgreSQL` `Docker` `AWS EC2`
-
----
-
-**One more ride?** [Play Colombo Rush](https://isiradilum.github.io/IsiraDilum/) · Tap or press Space to jump. Clear 12 barriers to finish.
-
----
-
-## ✈️ Sky Strike · Neon Air Combat
-
-[![Sky Strike • Launch the five-stage space shooter](./SkyStrike.gif)](https://isiradilum.github.io/IsiraDilum/skystrike.html)
-
-**[▶ Play Sky Strike](https://isiradilum.github.io/IsiraDilum/skystrike.html)** · Fly through four waves and defeat the flagship. Move with WASD or the arrow keys, hold Space to fire and press Shift for a missile. On mobile, drag to fly and fire automatically.
