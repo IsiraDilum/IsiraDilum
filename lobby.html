@@ -1,10 +1,16 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isira Dilum • Arcade</title>
 <style>
-*{box-sizing:border-box}body{background:#060c1b;color:#edf4ff;font:16px/1.6 system-ui;margin:0}main{width:min(94%,980px);margin:32px auto}a,h2,b{color:#67ffdb}h2{font:bold 22px monospace}img{display:block;width:100%;border-radius:14px}article,form,section{background:#0e1930;padding:18px;border:1px solid #273957;border-radius:15px}section,form{margin-top:18px}nav,div{display:flex;gap:12px;flex-wrap:wrap}article{flex:1 1 205px}nav{margin:20px 0}a{font-weight:bold}button,input,nav a{font:600 15px system-ui;background:#152949;border:1px solid #33557d;border-radius:9px;color:#dcfaff;padding:10px;cursor:pointer}input{flex:1;min-width:0}button:hover,a:hover{color:#ffdf8e}p{color:#bed0ec}small{color:#9aacce}ol{padding-left:24px}li{overflow-wrap:anywhere}li b{float:right}#answer{white-space:pre-line}article h3{margin-top:0}strong{color:#e0a9ff}</style>
+*{box-sizing:border-box}body{background:#060c1b;color:#edf4ff;font:16px/1.6 system-ui;margin:0}main{width:min(94%,980px);margin:32px auto}a,h2,b{color:#67ffdb}h2{font:bold 22px monospace}img{display:block;width:100%;border-radius:14px}article,form,section{background:#0e1930;padding:18px;border:1px solid #273957;border-radius:15px}section,form{margin-top:18px}nav,div{display:flex;gap:12px;flex-wrap:wrap}article{flex:1 1 205px}nav{margin:20px 0}a{font-weight:bold}button,input,nav a{font:600 15px system-ui;background:#152949;border:1px solid #33557d;border-radius:9px;color:#dcfaff;padding:10px;cursor:pointer}input{flex:1;min-width:0}button:hover,a:hover{color:#ffdf8e}p{color:#bed0ec}small{color:#9aacce}ol{padding-left:24px}li{overflow-wrap:anywhere}li b{float:right}#answer{white-space:pre-line}article h3{margin-top:0}strong{color:#e0a9ff}#local article{border-top:3px solid #67ffdb}#local article:nth-child(2){border-color:#8dbbff}#local article:nth-child(3){border-color:#cb98ff}#local strong{display:block;font:bold 32px monospace;color:white;margin:8px 0 16px}#local h3{margin-bottom:5px}#local a{font-size:14px}#refresh{font-size:13px;margin:10px 0}#boards ol:empty{display:none}</style>
 <main><img src="player.svg" alt="Isira Dilum • Software Engineering undergraduate">
 <nav><a href="index.html">01 / Colombo Rush</a><a href="skystrike.html">02 / Sky Strike</a><a href="snake.html">03 / Grid Snake</a><a href="https://github.com/IsiraDilum">GitHub ↗</a></nav>
-<h2>Community leaderboard</h2><p>Finish a round and choose Share to submit a public GitHub issue. Scores are self-reported. The board shows each player's best entry among the latest 100 matching open issues.</p>
-<div id="boards"></div><small id="notice" role="status">Loading scores…</small>
+<h2>Your best scores</h2>
+<p>Saved in this browser. Your scores stay private until you submit a public GitHub issue.</p>
+<div id="local"></div>
+<h2>Community leaderboard</h2>
+<p>To join, select Share on GitHub above, keep the title unchanged and submit the issue. Your username and score will be public. Keep the issue open to stay listed.</p>
+<div id="boards"></div>
+<button id="refresh" type="button">Refresh scores ↻</button> <small id="notice" role="status"></small>
+<p><small>Top five per game from the latest 100 open issues and pull requests. Scores are self-reported. Only score issues count. <a href="https://github.com/IsiraDilum/IsiraDilum/issues">View issues ↗</a></small></p>
 <form id="ask"><h2>Ask Isira</h2><p>Quick answers from my profile. This keyword-based guide runs on your device.</p>
 <div id="quick"></div><p id="answer" aria-live="polite"></p><div><input aria-label="Profile question" placeholder="What have you built?" maxlength="160"><button>Ask</button></div>
 <p><a href="https://www.linkedin.com/in/dev-isira-dilum/">Connect on LinkedIn ↗</a></p></form>
@@ -23,21 +29,54 @@ for(let [title,,answer] of faq){let b=document.createElement('button');b.type='b
 $('#ask').onsubmit=e=>{e.preventDefault();$('#answer').textContent=faq.find(a=>a[1].test($('input').value))?.[2]||'Try the topic buttons or contact me on LinkedIn.'}
 async function api(path){let res=await fetch('https://api.github.com/'+path);if(!res.ok)throw Error();return res.json()}
 api('users/IsiraDilum').then(u=>$('#summary').textContent=u.public_repos+' public repositories   •   '+u.followers+' followers').catch(()=>$('#summary').textContent='View my public activity on GitHub.')
+const games=[['Colombo Rush','Rush',12,'rush.best','index.html'],['Sky Strike','Sky',6000,'sky.v1','skystrike.html'],['Grid Snake','Snake',350,'grid.v1','snake.html']]
+function localScores(){
+ const local=$('#local')
+ local.replaceChildren()
+ for(const [name,id,max,key,game] of games){
+ let value=0,available=true
+ try{value=Number(localStorage.getItem(key))}catch{available=false}
+ const valid=Number.isInteger(value)&&value>0&&value<=max
+ const card=document.createElement('article'),h=document.createElement('h3'),score=document.createElement('strong'),a=document.createElement('a')
+ h.textContent=name
+ score.textContent=valid?value+(id==='Rush'?' / 12':''):'—'
+ if(valid){
+ const url=new URL('https://github.com/IsiraDilum/IsiraDilum/issues/new')
+ url.searchParams.set('title','[Arcade] '+id+' '+value)
+ url.searchParams.set('body','My best score in '+name+' is '+value+'. Please list this score on the community leaderboard.')
+ a.href=url.href;a.target='_blank';a.rel='noopener';a.textContent='Share on GitHub ↗'
+ }else{a.href=game;a.textContent=available?'Play to set a score →':'Storage unavailable · Play →'}
+ card.append(h,score,a);local.append(card)
+ }
+}
+localScores()
+window.addEventListener('storage',localScores)
+window.addEventListener('pageshow',localScores)
 async function scores(){
- let data=[]
- try{data=(await api('search/issues?q=repo%3AIsiraDilum%2FIsiraDilum+is%3Aissue+is%3Aopen+in%3Atitle+Arcade&sort=created&order=desc&per_page=100')).items;$('#notice').textContent='GitHub search may take a few minutes to show new scores.'}
- catch{$('#notice').textContent='Scores could not load. Try again later.';return}
- for(let [name,id,max] of [['Colombo Rush','Rush',12],['Sky Strike','Sky',6000],['Grid Snake','Snake',350]]){
+ const btn=$('#refresh')
+ if(btn.disabled)return
+ btn.disabled=true;localScores()
+ $('#notice').textContent='Checking GitHub…'
+ let data
+ try{
+ data=await api('repos/IsiraDilum/IsiraDilum/issues?state=open&sort=created&direction=desc&per_page=100')
+ if(!Array.isArray(data))throw Error()
+ $('#notice').textContent='Updated '+new Date().toLocaleTimeString()
+ }catch{$('#notice').textContent='Could not refresh public scores. Try again later.';return}
+ finally{btn.disabled=false}
+ $('#boards').replaceChildren()
+ for(const [name,id,max] of games){
  let table=new Map(),article=document.createElement('article'),list=document.createElement('ol')
  for(let i of data){
- let m=i.title.match(/^\[Arcade\] (Rush|Sky|Snake) ([1-9]\d{0,3})$/)
+ if(i.pull_request||!i.user?.login)continue;let m=i.title.trim().match(/^\[Arcade\] (Rush|Sky|Snake) ([1-9]\d{0,3})$/)
  if(!m||m[1]!==id||+m[2]>max)continue
  let user=i.user.login;table.set(user,Math.max(table.get(user)||0,+m[2]))}
  let title=document.createElement('h3');title.textContent=name;article.append(title,list)
  for(let [user,value] of [...table].sort((a,b)=>b[1]-a[1]).slice(0,5)){
  let li=document.createElement('li'),b=document.createElement('b');b.textContent=value;li.append(b,user);list.append(li)}
- if(!table.size)article.append('No entries yet.')
+ if(!table.size)article.append('No public scores shared yet.')
  $('#boards').append(article)
  }}
+$('#refresh').onclick=scores
 scores()
 </script></html>
